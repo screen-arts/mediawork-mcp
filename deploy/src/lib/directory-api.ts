@@ -32,6 +32,8 @@ export type FacilityCard = {
     serviceNames: string[];
 };
 
+export type ServiceNode = { uuid: string; name: string; children: ServiceNode[] };
+
 export type FacilityProfile = FacilityCard & {
     banner: DirectoryImage;
     latitude: number | null;
@@ -40,6 +42,10 @@ export type FacilityProfile = FacilityCard & {
     numEditSuitesOnline: number | null;
     numEditSuitesOffline: number | null;
     services: { uuid: string; name: string }[];
+    /** Absent from app releases that predate them. */
+    serviceTree?: ServiceNode[];
+    titles?: { uuid: string; name: string; year: number | null; poster: string | null }[];
+    webUrl?: string | null;
     productionTypes: string[];
     addresses: {
         uuid: string;
@@ -49,6 +55,7 @@ export type FacilityProfile = FacilityCard & {
         state: string;
         postalCode: string;
         countryName: string;
+        webUrls?: { name: string | null; url: string }[];
     }[];
     spaces: { uuid: string; name: string; description: string; seatingCapacity: number; image: DirectoryImage }[];
     equipment: {
@@ -115,14 +122,18 @@ export async function searchFacilities(options: {
     return getJson<DirectoryList>(`${APP_API_URL}/api/www/directory/facilities?${params}&${bust()}`);
 }
 
-export async function getFacility(companySlug: string, facilitySlug: string): Promise<FacilityProfile | null> {
+export async function getFacility(
+    companySlug: string,
+    facilitySlug: string,
+    locale?: string,
+): Promise<FacilityProfile | null> {
     "use cache";
     cacheLife("hours");
     cacheTag(DIRECTORY_CACHE_TAG);
 
     // An app deployment from before equipment was published by model sends no `equipment` field.
     const body = await getJson<{ profile: Omit<FacilityProfile, "equipment"> & Partial<FacilityProfile> }>(
-        `${APP_API_URL}/api/www/directory/facility/${encodeURIComponent(companySlug)}/${encodeURIComponent(facilitySlug)}?${bust()}`,
+        `${APP_API_URL}/api/www/directory/facility/${encodeURIComponent(companySlug)}/${encodeURIComponent(facilitySlug)}?${locale ? `locale=${encodeURIComponent(locale)}&` : ""}${bust()}`,
         { allowNotFound: true },
     );
 

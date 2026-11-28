@@ -104,7 +104,7 @@ export function registerDirectoryTools(server: McpServer) {
         {
             title: "Get a vendor profile",
             description:
-                "The full public profile for one vendor: services offered, creatives on the team and what each of " +
+                "The full public profile for one vendor: services offered (each top-level service with what it includes), titles it has worked on, its website, its description in the requested language where it has one, creatives on the team and what each of " +
                 "them does, production types, accreditations, rooms and spaces, equipment by make and model, and addresses. Takes the `companySlug` and " +
                 "`facilitySlug` pair returned by search_facilities.",
             inputSchema: z.object({
@@ -115,7 +115,7 @@ export function registerDirectoryTools(server: McpServer) {
             outputSchema: FACILITY_PROFILE,
         },
         async ({ companySlug, facilitySlug, locale }) => {
-            const profile = await getFacility(companySlug, facilitySlug);
+            const profile = await getFacility(companySlug, facilitySlug, locale);
 
             if (!profile) {
                 return notFound(`No publicly listed vendor at ${companySlug}/${facilitySlug}`);

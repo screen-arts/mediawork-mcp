@@ -20,6 +20,8 @@ export const FACILITY_CARD = z.object(facilityCard);
 export const FACILITY_PROFILE = z.object({
     ...facilityCard,
     website: z.string().optional(),
+    servicesOffered: z.array(z.object({ name: z.string(), includes: z.array(z.string()).optional() })).optional(),
+    titles: z.array(z.string()).optional(),
     productionTypes: z.array(z.string()).optional(),
     accreditations: z.array(z.string()).optional(),
     editSuites: z.object({ online: z.number().optional(), offline: z.number().optional() }).optional(),
@@ -32,6 +34,7 @@ export const FACILITY_PROFILE = z.object({
                 state: z.string().optional(),
                 postalCode: z.string().optional(),
                 country: z.string().optional(),
+                websites: z.array(z.string()).optional(),
             }),
         )
         .optional(),

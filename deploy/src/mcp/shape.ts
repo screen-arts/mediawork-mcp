@@ -6,7 +6,7 @@ import type {
     PlanComparisonValue,
     Product,
 } from "@/lib/content-api";
-import type { FacilityCard, FacilityProfile, Place, Service } from "@/lib/directory-api";
+import type { FacilityCard, FacilityProfile, Place, Service, ServiceNode } from "@/lib/directory-api";
 import { blogPostUrl, facilityUrl, faqUrl, placeUrl, pricingUrl } from "@/lib/links";
 
 /**
@@ -49,7 +49,12 @@ export function shapeFacilityCard(card: FacilityCard, locale?: string) {
 export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) {
     return compact({
         ...shapeFacilityCard(profile, locale),
-        website: profile.companyDomain,
+        website: profile.webUrl ?? profile.companyDomain,
+        // Each top-level service with everything it offers beneath it, flattened.
+        servicesOffered: profile.serviceTree?.map((root) =>
+            compact({ name: root.name, includes: flattenNames(root.children) }),
+        ),
+        titles: profile.titles?.map((title) => (title.year ? `${title.name} (${title.year})` : title.name)),
         productionTypes: profile.productionTypes,
         accreditations: profile.accreditations?.map((accreditation) => accreditation.name),
         editSuites: compactCounts(profile.numEditSuitesOnline, profile.numEditSuitesOffline),
@@ -61,6 +66,7 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
                 state: address.state,
                 postalCode: address.postalCode,
                 country: address.countryName,
+                websites: address.webUrls?.map((webUrl) => webUrl.url),
             }),
         ),
         spaces: profile.spaces.map((space) =>
@@ -90,6 +96,10 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
             }),
         ),
     });
+}
+
+function flattenNames(nodes: ServiceNode[]): string[] {
+    return nodes.flatMap((node) => [node.name, ...flattenNames(node.children)]);
 }
 
 function compactCounts(online: number | null, offline: number | null) {
