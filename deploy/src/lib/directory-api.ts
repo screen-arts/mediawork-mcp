@@ -88,7 +88,8 @@ export type Place = {
     parentSlug: string | null;
 };
 
-export type Service = { uuid: string; name: string };
+/** `depth` (absent from older app releases) indents a service under its parent, in depth-first order. */
+export type Service = { uuid: string; name: string; depth?: number };
 
 export type DirectoryList = { facilities: FacilityCard[]; hasMore: boolean };
 

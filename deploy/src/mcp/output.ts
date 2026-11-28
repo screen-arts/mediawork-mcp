@@ -79,7 +79,7 @@ export const PLACE = z.object({
     url: z.string(),
 });
 
-export const SERVICE = z.object({ uuid: z.string(), name: z.string() });
+export const SERVICE = z.object({ uuid: z.string(), name: z.string(), depth: z.number() });
 
 export const FAQ = z.object({
     faq: z.array(

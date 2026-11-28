@@ -18,11 +18,13 @@ export function registerDirectoryTools(server: McpServer) {
     server.registerTool(
         "list_services",
         {
-            title: "List service categories",
+            title: "List services",
             description:
-                "The service categories vendors on Mediawork offer, such as Editorial, Sound Post or Visual Effects. " +
-                "Each has a uuid — pass it as `service` to search_facilities to filter the directory to vendors " +
-                "offering that service. Call this first when a question is about a kind of work.",
+                "The services vendors on Mediawork offer, as a tree in depth-first order: top-level services such as " +
+                "Editorial, Sound Post or Visual Effects, with their subservices beneath them (`depth` counts the " +
+                "levels). Each has a uuid — pass it as `service` to search_facilities to filter the directory to " +
+                "vendors offering that service; a parent also matches vendors offering anything beneath it. Call " +
+                "this first when a question is about a kind of work.",
             inputSchema: z.object({ locale: LOCALE_ARG }),
             outputSchema: z.object({ services: z.array(SERVICE) }),
         },

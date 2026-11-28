@@ -122,7 +122,7 @@ export function shapePlace(place: Place, locale?: string) {
 }
 
 export function shapeService(service: Service) {
-    return { uuid: service.uuid, name: service.name };
+    return { uuid: service.uuid, name: service.name, depth: service.depth ?? 0 };
 }
 
 function matches(haystack: string | null | undefined, needle: string): boolean {
