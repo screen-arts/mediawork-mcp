@@ -3,7 +3,7 @@
     "name": "io.mediawork/mediawork",
     "title": "Mediawork",
     "description": "Search Mediawork's directory of post-production and distribution vendors, plus FAQ and plans.",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "websiteUrl": "https://www.mediawork.io",
     "repository": {
         "source": "github",
