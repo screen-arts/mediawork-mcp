@@ -63,7 +63,7 @@ export function registerDirectoryTools(server: McpServer) {
                     .string()
                     .optional()
                     .describe(
-                        "Free text matched against facility and company names, talent names, the rooms and spaces a " +
+                        "Free text matched against facility and company names, talent names, the titles, rooms and spaces a " +
                             'profile lists, and the equipment it lists by make and model (e.g. "Sony Venice"), or a ' +
                             "place name",
                     ),

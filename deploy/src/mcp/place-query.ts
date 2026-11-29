@@ -3,7 +3,7 @@ import type { Place } from "@/lib/directory-api";
 /**
  * Resolves a free-text query that is really a place name into the place filter.
  *
- * The app's free-text search matches names (facilities, companies, talent, rooms, equipment), never the city — correct
+ * The app's free-text search matches names (facilities, companies, talent, titles, rooms, equipment), never the city — correct
  * for www, where the search box sits next to a separate place filter. An agent has no such context:
  * asked "who works in London?" it reaches for the query argument, gets nothing back, and concludes
  * there are no London vendors. (Proven: `q=london` returns 0, `place=london` returns 11.)
