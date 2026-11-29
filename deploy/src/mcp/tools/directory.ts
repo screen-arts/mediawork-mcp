@@ -62,7 +62,11 @@ export function registerDirectoryTools(server: McpServer) {
                 query: z
                     .string()
                     .optional()
-                    .describe("Free text matched against facility and company names, or a place name"),
+                    .describe(
+                        "Free text matched against facility and company names, talent names, the rooms and spaces a " +
+                            'profile lists, and the equipment it lists by make and model (e.g. "Sony Venice"), or a ' +
+                            "place name",
+                    ),
                 place: z.string().optional().describe("A place slug from list_places"),
                 service: z.string().optional().describe("A service uuid from list_services"),
                 companyType: z
