@@ -144,12 +144,13 @@ domain-verified namespace `io.mediawork/*`. It lives at the repo root rather tha
 because it describes the *listing*, not the deployable.
 
 ```sh
-mcp-publisher login dns --domain mediawork.io --private-key "$(…)"
+mcp-publisher login dns --domain mediawork.io --private-key "$(openssl pkey -in <key.pem> -outform DER | tail -c 32 | xxd -p -c 64)"
 mcp-publisher publish        # reads ./server.json
 ```
 
 Bump `version` in `server.json` on each publish. The Ed25519 `key.pem` that proves ownership of the
-namespace is gitignored and lives in 1Password — it is a credential, not a config file.
+namespace is kept outside this repo, on the publishing machine — it is a credential, not a config file.
+`login` takes the raw 32-byte key as hex; the DER tail above is that, and it never reaches a log.
 
 ## Deployment
 
@@ -163,5 +164,5 @@ the project; BotID is deliberately *not* applied here, because MCP clients are b
 It was split out of the private `screen-arts/mediawork-app` monorepo so the server anyone can connect
 to is also a server anyone can read — which is the point of rule 1 above. Nothing here may reference
 a credential, an internal hostname, a database, or an unreleased product detail. The registry
-keypair (`key.pem`) and the publisher's session tokens are gitignored at the root and live in
-1Password.
+keypair (`key.pem`) and the publisher's session tokens are kept outside the repo, and gitignored at
+the root in case one is ever dropped here.
