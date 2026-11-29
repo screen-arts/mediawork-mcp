@@ -98,6 +98,22 @@ export const DIRECTORY_COMPANY_TYPES = ["all", "freelancers", "facilities"] as c
 
 export type DirectoryCompanyType = (typeof DIRECTORY_COMPANY_TYPES)[number];
 
+/**
+ * The app's `production` filter: slugs of its `ProductionType` enum. Several match vendors listing
+ * any of them; the app ignores values it doesn't know, and releases before the filter ignore it.
+ */
+export const DIRECTORY_PRODUCTION_TYPES = [
+    "feature",
+    "series",
+    "commercial",
+    "short",
+    "promo",
+    "music-video",
+    "video-game",
+] as const;
+
+export type DirectoryProductionType = (typeof DIRECTORY_PRODUCTION_TYPES)[number];
+
 /** The app fixes the directory page size; mirrored here so tools can report the next offset. */
 export const DIRECTORY_PAGE_SIZE = 24;
 
@@ -106,6 +122,7 @@ export async function searchFacilities(options: {
     placeSlug?: string;
     serviceUuid?: string;
     companyType?: DirectoryCompanyType;
+    productionTypes?: readonly DirectoryProductionType[];
     offset?: number;
 }): Promise<DirectoryList> {
     "use cache";
@@ -118,6 +135,7 @@ export async function searchFacilities(options: {
     if (options.placeSlug) params.set("place", options.placeSlug);
     if (options.serviceUuid) params.set("service", options.serviceUuid);
     if (options.companyType && options.companyType !== "all") params.set("type", options.companyType);
+    for (const productionType of new Set(options.productionTypes)) params.append("production", productionType);
     if (options.offset) params.set("offset", String(options.offset));
 
     return getJson<DirectoryList>(`${APP_API_URL}/api/www/directory/facilities?${params}&${bust()}`);

@@ -183,6 +183,19 @@ test("lists the service taxonomy the directory filters on", async () => {
     await client.close();
 });
 
+test("takes a production type filter", async () => {
+    const client = await connect();
+
+    // Shape only: an app release from before the filter ignores `production`, and few vendors list
+    // production types anyway, so neither row counts nor an empty page prove anything here.
+    const filtered = await callJson(client, "search_facilities", { production: ["feature", "series"] });
+
+    expect(Array.isArray(filtered.facilities)).toBe(true);
+    expect(typeof filtered.hasMore).toBe("boolean");
+
+    await client.close();
+});
+
 test("returns plans, the FAQ and blog posts", async () => {
     const client = await connect();
 

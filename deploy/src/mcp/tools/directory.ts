@@ -4,6 +4,7 @@ import { z } from "zod";
 import {
     DIRECTORY_COMPANY_TYPES,
     DIRECTORY_PAGE_SIZE,
+    DIRECTORY_PRODUCTION_TYPES,
     getFacility,
     getPlaces,
     getServices,
@@ -51,7 +52,9 @@ export function registerDirectoryTools(server: McpServer) {
             description:
                 "Search publicly listed post-production facilities, distribution vendors and creative companies. " +
                 "Filter by free text, by place slug (from list_places), by service uuid (from list_services) and by " +
-                "`companyType` (freelance creatives or everyone else). " +
+                "`companyType` (freelance creatives or everyone else). `production` narrows to vendors listing any of " +
+                "the given production types, but few vendors list them, so an empty result doesn't mean nobody does " +
+                "that work — prefer `service` when the question is about a kind of work. " +
                 "To find vendors somewhere, prefer `place`; a `query` naming a place is treated as one anyway, and " +
                 "the response reports it as `resolvedPlace`. Results are paginated; when `hasMore` is true, call " +
                 "again with the returned `nextOffset`.",
@@ -66,6 +69,12 @@ export function registerDirectoryTools(server: McpServer) {
                     .enum(DIRECTORY_COMPANY_TYPES)
                     .optional()
                     .describe("freelancers for freelance creatives only, facilities for everyone else; all by default"),
+                production: z
+                    .array(z.enum(DIRECTORY_PRODUCTION_TYPES))
+                    .optional()
+                    .describe(
+                        "Production types the vendor lists; matches any of them. Few vendors list these, so prefer `service`",
+                    ),
                 offset: z.number().int().min(0).optional().describe("Result offset for pagination"),
                 locale: LOCALE_ARG,
             }),
@@ -76,7 +85,7 @@ export function registerDirectoryTools(server: McpServer) {
                 nextOffset: z.number().nullable(),
             }),
         },
-        async ({ query, place, service, companyType, offset, locale }) => {
+        async ({ query, place, service, companyType, production, offset, locale }) => {
             // A query that names a place becomes the place filter, and stops being a name search —
             // keeping both would AND them together and return nothing, which is the very failure
             // this resolves.
@@ -87,6 +96,7 @@ export function registerDirectoryTools(server: McpServer) {
                 placeSlug: place ?? resolved?.slug,
                 serviceUuid: service,
                 companyType,
+                productionTypes: production,
                 offset,
             });
 
