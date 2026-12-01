@@ -36,6 +36,8 @@ export type ProductPrice = {
     interval: "DAY" | "WEEK" | "MONTH" | "YEAR";
     intervalCount: number;
     trialPeriodDays: number | null;
+    // Graduated per-user bands; empty, or absent from an older app, on a single-rate price.
+    tiers?: { upTo: number | null; unitAmount: string }[];
 };
 
 export type ProductDisplayFeature = {

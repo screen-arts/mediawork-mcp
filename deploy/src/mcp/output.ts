@@ -118,6 +118,7 @@ export const PLAN = z.object({
                 interval: z.string(),
                 intervalCount: z.number().optional(),
                 trialPeriodDays: z.number().optional(),
+                tiers: z.array(z.object({ upTo: z.number().nullable(), unitAmount: z.string() })).optional(),
             }),
         )
         .optional(),

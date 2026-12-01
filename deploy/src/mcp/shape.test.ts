@@ -235,6 +235,35 @@ describe("shapeProducts", () => {
         expect(shapeProducts(products, undefined)[0].prices).toHaveLength(2);
     });
 
+    it("carries a graduated price's bands, and leaves them off a single rate", () => {
+        const [usd, gbp] = products[0].prices ?? [];
+        const tiered = [
+            {
+                ...products[0],
+                prices: [
+                    {
+                        ...usd,
+                        tiers: [
+                            { upTo: 9, unitAmount: "35.00" },
+                            { upTo: null, unitAmount: "25.00" },
+                        ],
+                    },
+                    { ...gbp, tiers: [] },
+                ],
+            },
+        ];
+
+        const [plan] = shapeProducts(tiered, undefined);
+
+        expect(plan.prices?.[0]).toMatchObject({
+            tiers: [
+                { upTo: 9, unitAmount: "35.00" },
+                { upTo: null, unitAmount: "25.00" },
+            ],
+        });
+        expect(plan.prices?.[1]).not.toHaveProperty("tiers");
+    });
+
     it("filters to one currency, case-insensitively", () => {
         expect(shapeProducts(products, "gbp")[0].prices).toEqual([{ price: 79, currency: "GBP", interval: "MONTH" }]);
     });

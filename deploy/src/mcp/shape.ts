@@ -189,6 +189,7 @@ export function shapeProducts(products: Product[], currency: string | undefined,
                         interval: price.interval,
                         intervalCount: price.intervalCount === 1 ? null : price.intervalCount,
                         trialPeriodDays: price.trialPeriodDays,
+                        tiers: price.tiers?.length ? price.tiers : null,
                     }),
                 ),
             features: (product.displaySections ?? []).map((section) => ({

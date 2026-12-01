@@ -64,7 +64,9 @@ export function registerContentTools(server: McpServer) {
             title: "Get subscription plans and pricing",
             description:
                 "Mediawork's subscription plans: what each includes, and its prices, plus `comparison`, a feature-by-feature " +
-                "table of every plan. Prices are published in several currencies — pass `currency` to return just one.",
+                "table of every plan. Prices are published in several currencies — pass `currency` to return just one. " +
+                "A per-user price may carry `tiers`, graduated bands: each user is charged at the rate of the band they " +
+                "fall in, `upTo` is the band's last user (null on the open last band), and `price` is the first band's rate.",
             inputSchema: z.object({
                 currency: z.string().optional().describe("ISO currency code, e.g. USD, GBP, EUR"),
                 locale: LOCALE_ARG,
