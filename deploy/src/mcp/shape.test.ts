@@ -3,6 +3,7 @@ import type { BlogPost, FaqCategory, Product } from "@/lib/content-api";
 import type { FacilityCard, FacilityProfile } from "@/lib/directory-api";
 import { BLOG_POST, FACILITY_CARD, FACILITY_PROFILE, FAQ, PLAN, PLAN_COMPARISON } from "@/mcp/output";
 import {
+    BOOKING_REQUESTS,
     shapeBlogPost,
     shapeComparison,
     shapeFacilityCard,
@@ -130,6 +131,14 @@ describe("shapeFacilityProfile", () => {
         expect(shapeFacilityProfile(profile).accreditations).toEqual(["Netflix Post Partner"]);
         expect(shapeFacilityProfile({ ...profile, accreditations: undefined })).not.toHaveProperty("accreditations");
         expect(shapeFacilityProfile({ ...profile, accreditations: [] })).not.toHaveProperty("accreditations");
+    });
+
+    it("says when a freelancer takes booking requests, and says nothing otherwise", () => {
+        expect(shapeFacilityProfile({ ...profile, availabilityShared: true }).bookingRequests).toBe(BOOKING_REQUESTS);
+        expect(shapeFacilityProfile({ ...profile, availabilityShared: false })).not.toHaveProperty("bookingRequests");
+        expect(shapeFacilityProfile({ ...profile, availabilityShared: undefined })).not.toHaveProperty(
+            "bookingRequests",
+        );
     });
 
     it("drops the edit suite counts when neither is known", () => {
@@ -369,6 +378,9 @@ describe("the shapes match the advertised output schemas", () => {
     it("for the directory", () => {
         expect(FACILITY_CARD.safeParse(shapeFacilityCard(card)).success).toBe(true);
         expect(FACILITY_PROFILE.safeParse(shapeFacilityProfile(profile)).success).toBe(true);
+        expect(FACILITY_PROFILE.safeParse(shapeFacilityProfile({ ...profile, availabilityShared: true })).success).toBe(
+            true,
+        );
     });
 
     it("for the FAQ, with and without a query", () => {

@@ -46,6 +46,9 @@ export function shapeFacilityCard(card: FacilityCard, locale?: string) {
     });
 }
 
+export const BOOKING_REQUESTS =
+    "Takes booking requests: shares availability with signed-in Mediawork users, who can request a booking in the app";
+
 export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) {
     return compact({
         ...shapeFacilityCard(profile, locale),
@@ -57,6 +60,7 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
         titles: profile.titles?.map((title) => (title.year ? `${title.name} (${title.year})` : title.name)),
         productionTypes: profile.productionTypes,
         accreditations: profile.accreditations?.map((accreditation) => accreditation.name),
+        bookingRequests: profile.availabilityShared ? BOOKING_REQUESTS : null,
         editSuites: compactCounts(profile.numEditSuitesOnline, profile.numEditSuitesOffline),
         addresses: profile.addresses.map((address) =>
             compact({

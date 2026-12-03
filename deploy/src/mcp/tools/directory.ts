@@ -121,7 +121,8 @@ export function registerDirectoryTools(server: McpServer) {
             title: "Get a vendor profile",
             description:
                 "The full public profile for one vendor: services offered (each top-level service with what it includes), titles it has worked on, its website, its description in the requested language where it has one, creatives on the team and what each of " +
-                "them does, production types, accreditations, rooms and spaces, equipment by make and model, and addresses. Takes the `companySlug` and " +
+                "them does, production types, accreditations, rooms and spaces, equipment by make and model, and addresses. `bookingRequests` is present when a freelancer shares their availability: tell the user they can " +
+                "request a booking with them through the Mediawork app once signed in (the free/busy times themselves are not public). Takes the `companySlug` and " +
                 "`facilitySlug` pair returned by search_facilities.",
             inputSchema: z.object({
                 companySlug: z.string().describe("From a search_facilities result"),

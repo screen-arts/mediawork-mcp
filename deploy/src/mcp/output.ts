@@ -24,6 +24,7 @@ export const FACILITY_PROFILE = z.object({
     titles: z.array(z.string()).optional(),
     productionTypes: z.array(z.string()).optional(),
     accreditations: z.array(z.string()).optional(),
+    bookingRequests: z.string().optional(),
     editSuites: z.object({ online: z.number().optional(), offline: z.number().optional() }).optional(),
     addresses: z
         .array(

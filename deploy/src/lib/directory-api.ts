@@ -77,6 +77,12 @@ export type FacilityProfile = FacilityCard & {
     }[];
     /** Absent from app releases that predate it. */
     accreditations?: { uuid: string; name: string; slug: string; logo: DirectoryImage }[];
+    /**
+     * A freelancer's facility sharing one person's free/busy for booking requests. The busy times
+     * themselves go only to signed-in app users, never through /api/www. Absent from app releases
+     * that predate it.
+     */
+    availabilityShared?: boolean;
 };
 
 export type Place = {
