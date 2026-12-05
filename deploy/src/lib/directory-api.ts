@@ -34,6 +34,17 @@ export type FacilityCard = {
 
 export type ServiceNode = { uuid: string; name: string; children: ServiceNode[] };
 
+/** A transcoded show reel (MP4) or audio sample (M4A) on the uploads CDN. */
+export type ProfileMedia = {
+    uuid: string;
+    name: string | null;
+    url: string;
+    posterUrl: string | null;
+    durationMs: number | null;
+    width: number | null;
+    height: number | null;
+};
+
 export type FacilityProfile = FacilityCard & {
     banner: DirectoryImage;
     latitude: number | null;
@@ -76,7 +87,12 @@ export type FacilityProfile = FacilityCard & {
         services: string[];
         /** Language pairs ("English → French") by service. Absent from app releases that predate it. */
         languages?: { serviceUuid?: string; service: string; languages: string[] }[];
+        /** Absent from app releases that predate them. */
+        reels?: ProfileMedia[];
+        audioSamples?: ProfileMedia[];
     }[];
+    /** The facility's own show reels. Absent from app releases that predate them. */
+    reels?: ProfileMedia[];
     /** Absent from app releases that predate it. */
     accreditations?: { uuid: string; name: string; slug: string; logo: DirectoryImage }[];
     /**

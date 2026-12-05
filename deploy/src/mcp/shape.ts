@@ -6,7 +6,7 @@ import type {
     PlanComparisonValue,
     Product,
 } from "@/lib/content-api";
-import type { FacilityCard, FacilityProfile, Place, Service, ServiceNode } from "@/lib/directory-api";
+import type { FacilityCard, FacilityProfile, Place, ProfileMedia, Service, ServiceNode } from "@/lib/directory-api";
 import { blogPostUrl, facilityUrl, faqUrl, placeUrl, pricingUrl } from "@/lib/links";
 
 /**
@@ -60,6 +60,7 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
         titles: profile.titles?.map((title) => (title.year ? `${title.name} (${title.year})` : title.name)),
         productionTypes: profile.productionTypes,
         accreditations: profile.accreditations?.map((accreditation) => accreditation.name),
+        showReels: profile.reels?.map(shapeMedia),
         bookingRequests: profile.availabilityShared ? BOOKING_REQUESTS : null,
         editSuites: compactCounts(profile.numEditSuitesOnline, profile.numEditSuitesOffline),
         addresses: profile.addresses.map((address) =>
@@ -97,9 +98,19 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
                 title: person.title,
                 services: person.services,
                 languages: person.languages?.map((group) => `${group.service}: ${group.languages.join(", ")}`),
+                showReels: person.reels?.map(shapeMedia),
+                audioSamples: person.audioSamples?.map(shapeMedia),
                 imdbId: person.imdbId,
             }),
         ),
+    });
+}
+
+function shapeMedia(media: ProfileMedia) {
+    return compact({
+        name: media.name,
+        url: media.url,
+        durationSeconds: media.durationMs === null ? null : Math.round(media.durationMs / 1000),
     });
 }
 

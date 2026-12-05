@@ -142,6 +142,36 @@ describe("shapeFacilityProfile", () => {
         expect(shapeFacilityProfile({ ...profile, accreditations: [] })).not.toHaveProperty("accreditations");
     });
 
+    it("links show reels and audio samples with their length, and tolerates an app that does not send them", () => {
+        const reel = {
+            uuid: "r1",
+            name: "Grading reel",
+            url: "https://uploads.mediawork.io/prod/media/r1/reel.mp4",
+            posterUrl: null,
+            durationMs: 92_400,
+            width: 1920,
+            height: 1080,
+        };
+        const sample = {
+            ...reel,
+            uuid: "a1",
+            name: null,
+            url: "https://uploads.mediawork.io/prod/media/a1/sample.m4a",
+        };
+        const shaped = shapeFacilityProfile({
+            ...profile,
+            reels: [reel],
+            people: profile.people.map((person) => ({ ...person, reels: [reel], audioSamples: [sample] })),
+        });
+
+        expect(shaped.showReels).toEqual([{ name: "Grading reel", url: reel.url, durationSeconds: 92 }]);
+        expect(shaped.creatives?.[0]).toMatchObject({
+            showReels: [{ name: "Grading reel", url: reel.url, durationSeconds: 92 }],
+            audioSamples: [{ url: sample.url, durationSeconds: 92 }],
+        });
+        expect(shapeFacilityProfile(profile)).not.toHaveProperty("showReels");
+    });
+
     it("says when a freelancer takes booking requests, and says nothing otherwise", () => {
         expect(shapeFacilityProfile({ ...profile, availabilityShared: true }).bookingRequests).toBe(BOOKING_REQUESTS);
         expect(shapeFacilityProfile({ ...profile, availabilityShared: false })).not.toHaveProperty("bookingRequests");
