@@ -96,6 +96,7 @@ export function shapeFacilityProfile(profile: FacilityProfile, locale?: string) 
                 name: person.name,
                 title: person.title,
                 services: person.services,
+                languages: person.languages?.map((group) => `${group.service}: ${group.languages.join(", ")}`),
                 imdbId: person.imdbId,
             }),
         ),

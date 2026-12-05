@@ -74,6 +74,8 @@ export type FacilityProfile = FacilityCard & {
         imdbId: string | null;
         avatar: DirectoryImage;
         services: string[];
+        /** Language pairs ("English → French") by service. Absent from app releases that predate it. */
+        languages?: { serviceUuid?: string; service: string; languages: string[] }[];
     }[];
     /** Absent from app releases that predate it. */
     accreditations?: { uuid: string; name: string; slug: string; logo: DirectoryImage }[];

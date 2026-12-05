@@ -67,6 +67,9 @@ const profile: FacilityProfile = {
             imdbId: "nm1234567",
             avatar: { url: "https://uploads.mediawork.io/alex.webp", width: 256, height: 256 },
             services: ["Picture Post"],
+            languages: [
+                { serviceUuid: "sub-uuid", service: "Subtitling", languages: ["English → French", "English → German"] },
+            ],
         },
     ],
     accreditations: [
@@ -108,7 +111,13 @@ describe("shapeFacilityProfile", () => {
         const shaped = shapeFacilityProfile(profile);
 
         expect(shaped.creatives).toEqual([
-            { name: "Alex Rivera", title: "Colourist", services: ["Picture Post"], imdbId: "nm1234567" },
+            {
+                name: "Alex Rivera",
+                title: "Colourist",
+                services: ["Picture Post"],
+                languages: ["Subtitling: English → French, English → German"],
+                imdbId: "nm1234567",
+            },
         ]);
     });
 
